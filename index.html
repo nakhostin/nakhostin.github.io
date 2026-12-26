@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nima Nakhostin, Senior Backend Software Engineer</title>
+<meta name="description" content="Portfolio of Nima Nakhostin, a senior backend software engineer building Go services for e-commerce, cybersecurity, telecom and media.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315181c'/%3E%3Cpath d='M10 23V9l12 14V9' fill='none' stroke='%237fdcf0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Geist"; font-weight: 300 800; font-display: swap; src: url("fonts/geist-latin.woff2") format("woff2"); }
+:root {
+  color-scheme: dark;
+  --bg: #08090b; --card: #0e1013; --raise: #15181c; --line: rgb(255 255 255 / .085); --line-2: rgb(255 255 255 / .16);
+  --text: #f3f5f6; --mute: #9aa2ab; --accent: #7fdcf0;
+  --pad: max(5vw, 20px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.6 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text); background: var(--bg); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+::selection { background: var(--accent); color: #06161b; }
+.wrap { max-width: 1160px; margin-inline: auto; }
+.mute { color: var(--mute); }
+
+/* Navigation */
+nav { position: sticky; top: 0; z-index: 10; padding: 0 var(--pad); background: rgb(8 9 11 / .78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 6px; height: 64px; }
+nav .me { font-weight: 600; margin-inline-end: auto; letter-spacing: -.01em; padding-block: 10px; }
+nav a.link { color: var(--mute); padding: 10px 14px; font-size: .97rem; transition: color .2s; }
+nav a.link:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; border: 1px solid var(--line-2); background: rgb(255 255 255 / .04); color: var(--text); font: 550 1rem/1 "Geist", system-ui, sans-serif; cursor: pointer; transition: background .2s, border-color .2s; }
+.btn:hover { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .28); }
+.btn.main { background: #f3f5f6; color: #0b0d10; border-color: #f3f5f6; }
+.btn.main:hover { background: #fff; box-shadow: 0 0 36px rgb(127 220 240 / .35); }
+nav .btn { min-height: 40px; padding: 0 16px; font-size: .95rem; border-radius: 10px; margin-inline-start: 8px; }
+
+/* Hero */
+.hero { position: relative; padding: clamp(56px, 6.4vw, 88px) var(--pad) 0; text-align: center; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(min(620px, 70vw) 190px at 50% 530px, rgb(122 218 242 / .42), transparent 72%),
+  radial-gradient(min(1100px, 120vw) 430px at 50% 560px, rgb(24 112 168 / .5), transparent 74%); }
+.hero > * { position: relative; }
+h1 { font-size: clamp(2.9rem, 8.4vw, 6.4rem); font-weight: 600; line-height: .98; letter-spacing: -.05em; padding-bottom: .08em; background: linear-gradient(180deg, #fff 35%, #a9bcc6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.role { font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 500; letter-spacing: -.015em; color: var(--accent); margin-top: 14px; }
+.lead { max-width: 35em; margin: 18px auto 0; font-size: 1.15rem; color: #b9c0c7; text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.board { max-width: 1160px; margin: clamp(44px, 5vw, 64px) auto 0; border: 1px solid rgb(160 228 245 / .34); border-bottom: 0; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, rgb(16 20 24 / .96), rgb(9 11 13 / .98)); padding: 26px 26px 10px; overflow: hidden; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); box-shadow: 0 -30px 120px rgb(64 178 214 / .18); }
+.board svg { width: 100%; height: auto; }
+.node rect { fill: #15191d; stroke: rgb(255 255 255 / .13); }
+.node text { fill: var(--text); font-size: 17px; font-weight: 550; letter-spacing: -.01em; }
+.node .s { fill: #8d969f; font-size: 13.5px; font-weight: 400; letter-spacing: 0; }
+.node.go rect { fill: #10242b; stroke: rgb(127 220 240 / .45); }
+.node.go .s { fill: #8fc6d4; }
+.wires path, .wireline { fill: none; stroke: rgb(255 255 255 / .11); stroke-width: 1.5; }
+.pulses path, .flow path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 191; stroke-dashoffset: 9; animation: run 4.2s var(--d, 0s) linear infinite; }
+@keyframes run { to { stroke-dashoffset: -191; } }
+
+/* Figures */
+.figures { padding: 0 var(--pad); }
+.figures dl { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: clamp(30px, 4vw, 52px); }
+.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-inline: 26px; border-inline-start: 1px solid var(--line); }
+.figures div:first-child { padding-inline-start: 0; border: 0; }
+.figures dd { font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; white-space: nowrap; }
+.figures dt { color: var(--mute); margin-top: 6px; line-height: 1.4; }
+
+/* Sections */
+section { padding: clamp(60px, 9vw, 116px) var(--pad); }
+h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.05; text-wrap: balance; }
+.intro { color: var(--mute); font-size: 1.12rem; margin-top: 14px; max-width: 46em; text-wrap: balance; }
+h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+
+/* Projects */
+.grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: clamp(28px, 4vw, 48px); }
+.w2 { grid-column: span 2; } .w3 { grid-column: span 3; } .w4 { grid-column: span 4; }
+.card { position: relative; display: flex; flex-direction: column; border-radius: 20px; background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.card::before, .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .35s; pointer-events: none; }
+.card::before { background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgb(127 220 240 / .1), transparent 70%); }
+.card::after { padding: 1px; background: radial-gradient(320px circle at var(--x, 50%) var(--y, 0%), rgb(127 220 240 / .85), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.card:hover::before, .card:hover::after { opacity: 1; }
+.art { height: 290px; background: radial-gradient(75% 95% at 50% 0%, rgb(56 140 170 / .2), transparent 75%); -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+.art:has(.wave) { -webkit-mask: none; mask: none; }
+.art svg { width: 100%; height: 100%; }
+.body { display: flex; flex-direction: column; flex: 1; padding: 8px 26px 26px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.head span { color: var(--mute); white-space: nowrap; }
+.body p { color: #aeb6be; margin-top: 8px; text-wrap: pretty; }
+.body .fact { margin-top: auto; padding-top: 18px; color: var(--mute); }
+.fact b { color: var(--accent); font-weight: 600; font-size: 1.3rem; letter-spacing: -.025em; margin-inline-end: 4px; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.body .chips { margin-top: 16px; }
+.chips li { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--line); background: rgb(255 255 255 / .035); color: #c6cdd3; font-size: .93rem; line-height: 1.5; }
+.note { color: #7f8790; font-size: .93rem; margin-top: 18px; }
+
+/* Parts shared by the project drawings */
+.art text { fill: #d5dbe0; font-size: 14px; font-weight: 500; }
+.art .dark { fill: #0a1a20; font-weight: 600; }
+.solid { fill: #15191d; stroke: rgb(255 255 255 / .14); }
+.solid.hi { stroke: rgb(127 220 240 / .55); fill: #10222a; }
+.tile { fill: rgb(255 255 255 / .07); } .track { fill: rgb(255 255 255 / .1); } .line { fill: rgb(255 255 255 / .22); }
+.acc, .on { fill: var(--accent); } .off { fill: rgb(255 255 255 / .16); }
+.ring, .glass { fill: none; stroke: rgb(255 255 255 / .4); stroke-width: 2; stroke-linecap: round; }
+.rings circle { fill: none; stroke: rgb(127 220 240 / .16); }
+.wire path { stroke: rgb(255 255 255 / .14); stroke-width: 1.5; }
+.flow path { stroke-dasharray: 16 184; stroke-dashoffset: 16; animation-duration: 3.4s; animation-name: run2; }
+@keyframes run2 { to { stroke-dashoffset: -184; } }
+.caret { fill: var(--accent); animation: blink 1.2s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+.play { fill: #fff; }
+.sweep { transform-origin: 190px 138px; animation: spin 7s linear infinite; } .sweep path { fill: rgb(127 220 240 / .12); } @keyframes spin { to { transform: rotate(360deg); } }
+.tick { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--accent); } .bad { fill: #ff7a66; }
+.streets path { fill: none; stroke: rgb(255 255 255 / .09); stroke-width: 7; }
+.zone { fill: rgb(127 220 240 / .08); stroke: rgb(127 220 240 / .5); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.routebg { fill: none; stroke: rgb(127 220 240 / .35); stroke-width: 5; stroke-linejoin: round; }
+.route { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.pin { fill: #fff; } .courier { fill: #fff; stroke: #08090b; stroke-width: 3; }
+
+/* Experience */
+.job { display: grid; grid-template-columns: 4fr 8fr; gap: 12px 40px; padding-block: 38px; border-top: 1px solid var(--line); }
+.job:first-of-type { margin-top: clamp(28px, 4vw, 48px); }
+.when p:first-child { font-weight: 500; } .when p + p { color: var(--mute); }
+.job li { position: relative; padding-inline-start: 22px; margin-top: 10px; color: #c3cad0; max-width: 42em; text-wrap: pretty; }
+.job ul { margin-top: 16px; }
+.job li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* Skills and background */
+.skills dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 56px; margin-top: clamp(28px, 4vw, 48px); }
+.skills dt { font-weight: 550; margin-bottom: 12px; }
+.more { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 1px solid var(--line); padding-top: 44px; margin-top: 64px; }
+.more h3 { font-size: 1.1rem; margin-bottom: 6px; } .more p { color: var(--mute); line-height: 1.5; }
+
+/* Contact */
+.contact { position: relative; text-align: center; border-top: 1px solid var(--line); padding-block: clamp(84px, 12vw, 160px); background: radial-gradient(60% 90% at 50% 100%, rgb(64 178 214 / .3), transparent 72%), radial-gradient(90% 70% at 50% 110%, rgb(28 92 150 / .4), transparent 75%); }
+.mail { display: inline-block; margin-top: 18px; font-size: clamp(1.1rem, 2.6vw, 1.6rem); color: #d3dbe0; border-bottom: 1px solid var(--line-2); padding-bottom: 4px; transition: border-color .2s, color .2s; }
+.mail:hover { color: #fff; border-color: var(--accent); }
+
+/* Sections ease in when scripting is on */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 980px) { .w2, .w3, .w4 { grid-column: span 3; } }
+@media (max-width: 760px) {
+  nav a.link { display: none; }
+  .w2, .w3, .w4 { grid-column: 1 / -1; }
+  .art { height: auto; }
+  .board { padding: 20px 0 0; } .board svg { width: 820px; margin-inline-start: calc(50% - 440px); }
+  .board { -webkit-mask: linear-gradient(#000 78%, transparent); }
+  .figures dl { grid-template-columns: 1fr 1fr; gap: 28px 20px; } .figures div { padding: 0; border: 0; }
+  .job { grid-template-columns: 1fr; padding-block: 30px; } .when { display: flex; justify-content: space-between; gap: 12px; }
+  .skills dl { grid-template-columns: 1fr; gap: 28px; } .more { grid-template-columns: 1fr 1fr; }
+  .body { padding: 6px 20px 22px; } .actions .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { animation: none !important; transition: none !important; } .pulses, .courier { display: none; } }
+@media print { .js .reveal { opacity: 1; transform: none; } }
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="me" href="#top">Nima Nakhostin</a>
+  <a class="link" href="#work">Work</a>
+  <a class="link" href="#experience">Experience</a>
+  <a class="link" href="#skills">Skills</a>
+  <a class="link" href="#contact">Contact</a>
+  <a class="btn" href="files/Nima-Nakhostin-CV.pdf" download>Résumé</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <h1>Nima Nakhostin</h1>
+  <p class="role">Senior Backend Software Engineer</p>
+  <p class="lead">I design and build Go services and distributed systems for e-commerce, cybersecurity, telecom and media.</p>
+  <div class="actions"><a class="btn main" href="#work">See my work</a><a class="btn" href="files/Nima-Nakhostin-CV.pdf" download>Download résumé</a></div>
+  <div class="board"><svg viewBox="0 0 1180 460" role="img" aria-label="Diagram: web, mobile and agent clients reach Go services through a gateway, backed by PostgreSQL, Redis, Kafka, Elasticsearch and MinIO"><g class="wires"><path d="M180 110C240 110 240 230 300 230"/><path d="M180 230C240 230 240 230 300 230"/><path d="M180 350C240 350 240 230 300 230"/><path d="M470 230C530 230 530 80 590 80"/><path d="M470 230C530 230 530 180 590 180"/><path d="M470 230C530 230 530 280 590 280"/><path d="M470 230C530 230 530 380 590 380"/><path d="M780 80C855 80 855 50 930 50"/><path d="M780 80C855 80 855 140 930 140"/><path d="M780 80C855 80 855 230 930 230"/><path d="M780 180C855 180 855 50 930 50"/><path d="M780 180C855 180 855 140 930 140"/><path d="M780 280C855 280 855 140 930 140"/><path d="M780 280C855 280 855 320 930 320"/><path d="M780 380C855 380 855 230 930 230"/><path d="M780 380C855 380 855 410 930 410"/></g><g class="pulses"><path pathLength="100" d="M180 110C240 110 240 230 300 230" style="--d:0.00s"/><path pathLength="100" d="M180 230C240 230 240 230 300 230" style="--d:1.10s"/><path pathLength="100" d="M180 350C240 350 240 230 300 230" style="--d:2.20s"/><path pathLength="100" d="M470 230C530 230 530 80 590 80" style="--d:1.45s"/><path pathLength="100" d="M470 230C530 230 530 180 590 180" style="--d:2.55s"/><path pathLength="100" d="M470 230C530 230 530 280 590 280" style="--d:0.90s"/><path pathLength="100" d="M470 230C530 230 530 380 590 380" style="--d:2.00s"/><path pathLength="100" d="M780 80C855 80 855 50 930 50" style="--d:4.00s"/><path pathLength="100" d="M780 80C855 80 855 140 930 140" style="--d:2.35s"/><path pathLength="100" d="M780 80C855 80 855 230 930 230" style="--d:3.45s"/><path pathLength="100" d="M780 180C855 180 855 50 930 50" style="--d:1.80s"/><path pathLength="100" d="M780 180C855 180 855 140 930 140" style="--d:2.90s"/><path pathLength="100" d="M780 280C855 280 855 140 930 140" style="--d:4.00s"/><path pathLength="100" d="M780 280C855 280 855 320 930 320" style="--d:2.35s"/><path pathLength="100" d="M780 380C855 380 855 230 930 230" style="--d:3.45s"/><path pathLength="100" d="M780 380C855 380 855 410 930 410" style="--d:1.80s"/></g><g class="node "><rect x="30" y="81.0" width="150" height="58" rx="12"/><text x="48" y="107">Web</text><text class="s" x="48" y="126">browser</text></g><g class="node "><rect x="30" y="201.0" width="150" height="58" rx="12"/><text x="48" y="227">Mobile</text><text class="s" x="48" y="246">app</text></g><g class="node "><rect x="30" y="321.0" width="150" height="58" rx="12"/><text x="48" y="347">Agents</text><text class="s" x="48" y="366">MQTT</text></g><g class="node "><rect x="300" y="201.0" width="170" height="58" rx="12"/><text x="318" y="227">Gateway</text><text class="s" x="318" y="246">Nginx, HAProxy</text></g><g class="node go"><rect x="590" y="51.0" width="190" height="58" rx="12"/><text x="608" y="77">Orders</text><text class="s" x="608" y="96">Go service</text></g><g class="node go"><rect x="590" y="151.0" width="190" height="58" rx="12"/><text x="608" y="177">Identity</text><text class="s" x="608" y="196">Go service</text></g><g class="node go"><rect x="590" y="251.0" width="190" height="58" rx="12"/><text x="608" y="277">Search</text><text class="s" x="608" y="296">Go service</text></g><g class="node go"><rect x="590" y="351.0" width="190" height="58" rx="12"/><text x="608" y="377">Media</text><text class="s" x="608" y="396">Go service</text></g><g class="node "><rect x="930" y="21.0" width="220" height="58" rx="12"/><text x="948" y="47">PostgreSQL</text><text class="s" x="948" y="66">system of record</text></g><g class="node "><rect x="930" y="111.0" width="220" height="58" rx="12"/><text x="948" y="137">Redis</text><text class="s" x="948" y="156">cache</text></g><g class="node "><rect x="930" y="201.0" width="220" height="58" rx="12"/><text x="948" y="227">Kafka</text><text class="s" x="948" y="246">events</text></g><g class="node "><rect x="930" y="291.0" width="220" height="58" rx="12"/><text x="948" y="317">Elasticsearch</text><text class="s" x="948" y="336">search index</text></g><g class="node "><rect x="930" y="381.0" width="220" height="58" rx="12"/><text x="948" y="407">MinIO</text><text class="s" x="948" y="426">object storage</text></g></svg></div>
+</header>
+
+<main>
+  <div class="figures"><dl class="wrap">
+    <div><dt>years of professional experience</dt><dd>7+</dd></div>
+    <div><dt>requests per minute handled</dt><dd>50,000+</dd></div>
+    <div><dt>uptime maintained</dt><dd>99.9%</dd></div>
+    <div><dt>backend engineers led</dt><dd>8</dd></div>
+  </dl></div>
+
+  <section id="work"><div class="wrap">
+    <h2>Selected work</h2>
+    <p class="intro">Six products I helped design and build, from a civic super-app to endpoint security.</p>
+    <div class="grid">
+      <article class="card w4 reveal"><div class="art"><svg viewBox="0 0 640 300" aria-hidden="true">
+ <g class="rings"><circle cx="400" cy="150" r="70"/><circle cx="400" cy="150" r="125"/><circle cx="400" cy="150" r="185"/></g>
+ <g class="wire"><path d="M236 110H352M236 150H352M236 190H352"/></g>
+ <g class="flow"><path pathLength="100" d="M236 110H352"/><path pathLength="100" style="--d:.7s" d="M236 150H352"/><path pathLength="100" style="--d:1.4s" d="M236 190H352"/></g>
+ <rect class="solid" x="92" y="24" width="144" height="300" rx="24"/><rect class="line" x="140" y="38" width="48" height="8" rx="4"/>
+ <rect class="acc" x="108" y="62" width="112" height="62" rx="12"/><text class="dark" x="120" y="88">Citizen Club</text><rect x="120" y="102" width="88" height="6" rx="3" fill="#0a1a20" opacity=".3"/><rect x="120" y="102" width="56" height="6" rx="3" fill="#0a1a20"/>
+ <rect class="tile" x="108" y="138" width="33" height="33" rx="9"/><rect class="tile" x="147" y="138" width="33" height="33" rx="9"/><rect class="tile" x="186" y="138" width="33" height="33" rx="9"/><rect class="tile" x="108" y="178" width="33" height="33" rx="9"/><rect class="tile" x="147" y="178" width="33" height="33" rx="9"/><rect class="tile" x="186" y="178" width="33" height="33" rx="9"/><rect class="tile" x="108" y="218" width="33" height="33" rx="9"/><rect class="tile" x="147" y="218" width="33" height="33" rx="9"/><rect class="tile" x="186" y="218" width="33" height="33" rx="9"/><rect class="tile" x="108" y="258" width="33" height="33" rx="9"/><rect class="tile" x="147" y="258" width="33" height="33" rx="9"/><rect class="tile" x="186" y="258" width="33" height="33" rx="9"/>
+ <rect class="solid hi" x="352" y="92" width="96" height="116" rx="18"/><text x="400" y="146" text-anchor="middle">Core</text><text x="400" y="168" text-anchor="middle">API</text>
+ <g><path class="wireline" d="M448 150C490 150 490 70 520 70"/><rect class="solid" x="520" y="51" width="104" height="38" rx="10"/><text x="536" y="75">Services</text></g><g><path class="wireline" d="M448 150C490 150 490 123 520 123"/><rect class="solid" x="520" y="104" width="104" height="38" rx="10"/><text x="536" y="128">Loyalty</text></g><g><path class="wireline" d="M448 150C490 150 490 176 520 176"/><rect class="solid" x="520" y="157" width="104" height="38" rx="10"/><text x="536" y="181">Rewards</text></g><g><path class="wireline" d="M448 150C490 150 490 229 520 229"/><rect class="solid" x="520" y="210" width="104" height="38" rx="10"/><text x="536" y="234">Segments</text></g></svg></div><div class="body">
+        <div class="head"><h3>ShahrMan Mashhad &amp; Citizen Club</h3><span>AEC</span></div>
+        <p>A civic super-app and loyalty platform. I built the core API services behind the public mobile app and the loyalty and rewards system.</p>
+        <p class="fact"><b>700,000+</b> daily user transactions</p>
+        <ul class="chips"><li>REST APIs</li><li>MongoDB</li></ul>
+      </div></article>
+      <article class="card w2 reveal"><div class="art"><svg viewBox="0 0 380 300" aria-hidden="true"><rect class="solid" x="36" y="34" width="308" height="300" rx="18"/>
+ <rect class="tile" x="56" y="54" width="268" height="104" rx="12"/><circle class="acc" cx="190" cy="106" r="24"/><path d="M183 95v22l18-11z" fill="#0a1a20"/>
+ <circle class="acc" cx="68" cy="190" r="9"/><path d="M64 190l3 3 6-6" stroke="#0a1a20" stroke-width="2" fill="none"/><text x="90" y="195">Onboarding</text><rect class="track" x="224" y="187" width="100" height="6" rx="3"/><rect class="acc" x="224" y="187" width="100" height="6" rx="3"/><circle class="ring" cx="68" cy="226" r="9"/><text x="90" y="231">Security</text><rect class="track" x="224" y="223" width="100" height="6" rx="3"/><rect class="acc" x="224" y="223" width="60.0" height="6" rx="3"/><circle class="ring" cx="68" cy="262" r="9"/><text x="90" y="267">Leadership</text><rect class="track" x="224" y="259" width="100" height="6" rx="3"/><rect class="acc" x="224" y="259" width="20.0" height="6" rx="3"/></svg></div><div class="body">
+        <div class="head"><h3>Irancell Academy</h3><span>AEC</span></div>
+        <p>An enterprise learning platform for a major telecom operator. I led backend development from design to launch.</p>
+        <p class="fact"><b>20,000+</b> active corporate users</p>
+        <ul class="chips"><li>SSO</li><li>Payment gateways</li></ul>
+      </div></article>
+      <article class="card w3 reveal"><div class="art"><svg viewBox="0 0 520 300" aria-hidden="true"><rect class="solid hi" x="40" y="36" width="440" height="54" rx="14"/><circle cx="68" cy="61" r="8" fill="none" class="glass"/><path class="glass" d="M74 67l7 7"/><text x="96" y="68">rail infrastructure tenders</text><rect class="caret" x="270" y="52" width="2" height="22"/>
+ <g opacity="1"><rect class="solid" x="40" y="106" width="440" height="58" rx="12"/><rect class="acc" x="58" y="123" width="84" height="8" rx="4"/><rect class="line" x="150" y="123" width="156" height="8" rx="4"/><rect class="track" x="58" y="140" width="280" height="7" rx="3.5"/><rect class="tile" x="418" y="123" width="44" height="24" rx="12"/></g><g opacity="0.75"><rect class="solid" x="40" y="174" width="440" height="58" rx="12"/><rect class="acc" x="58" y="191" width="52" height="8" rx="4"/><rect class="line" x="118" y="191" width="228" height="8" rx="4"/><rect class="track" x="58" y="208" width="320" height="7" rx="3.5"/><rect class="tile" x="418" y="191" width="44" height="24" rx="12"/></g><g opacity="0.4"><rect class="solid" x="40" y="242" width="440" height="58" rx="12"/><rect class="acc" x="58" y="259" width="110" height="8" rx="4"/><rect class="line" x="176" y="259" width="110" height="8" rx="4"/><rect class="track" x="58" y="276" width="260" height="7" rx="3.5"/><rect class="tile" x="418" y="259" width="44" height="24" rx="12"/></g></svg></div><div class="body">
+        <div class="head"><h3>Opplens</h3><span>AEC</span></div>
+        <p>AI tender intelligence for the European Union market. I built the ingestion and search pipeline and normalised documents from many sources.</p>
+        <p class="fact"><b>&lt;500 ms</b> search across millions of documents</p>
+        <ul class="chips"><li>Go</li><li>Elasticsearch</li><li>Redis</li></ul>
+      </div></article>
+      <article class="card w3 reveal"><div class="art"><svg viewBox="0 0 520 300" aria-hidden="true"><g class="wave"><rect x="44.0" y="101.0" width="5" height="22.0" rx="2.5" class="on"/><rect x="54.0" y="68.5" width="5" height="87.0" rx="2.5" class="on"/><rect x="64.0" y="45.6" width="5" height="132.9" rx="2.5" class="on"/><rect x="74.0" y="63.9" width="5" height="96.1" rx="2.5" class="on"/><rect x="84.0" y="67.2" width="5" height="89.6" rx="2.5" class="on"/><rect x="94.0" y="74.3" width="5" height="75.5" rx="2.5" class="on"/><rect x="104.0" y="98.8" width="5" height="26.4" rx="2.5" class="on"/><rect x="114.0" y="89.0" width="5" height="46.0" rx="2.5" class="on"/><rect x="124.0" y="78.2" width="5" height="67.5" rx="2.5" class="on"/><rect x="134.0" y="87.0" width="5" height="50.1" rx="2.5" class="on"/><rect x="144.0" y="75.6" width="5" height="72.8" rx="2.5" class="on"/><rect x="154.0" y="75.8" width="5" height="72.3" rx="2.5" class="on"/><rect x="164.0" y="89.3" width="5" height="45.3" rx="2.5" class="on"/><rect x="174.0" y="59.9" width="5" height="104.3" rx="2.5" class="on"/><rect x="184.0" y="38.5" width="5" height="147.1" rx="2.5" class="on"/><rect x="194.0" y="58.6" width="5" height="106.9" rx="2.5" class="on"/><rect x="204.0" y="65.7" width="5" height="92.5" rx="2.5" class="on"/><rect x="214.0" y="79.9" width="5" height="64.3" rx="2.5" class="on"/><rect x="224.0" y="84.1" width="5" height="55.8" rx="2.5" class="on"/><rect x="234.0" y="66.0" width="5" height="92.0" rx="2.5" class="off"/><rect x="244.0" y="60.4" width="5" height="103.1" rx="2.5" class="off"/><rect x="254.0" y="89.4" width="5" height="45.3" rx="2.5" class="off"/><rect x="264.0" y="90.1" width="5" height="43.8" rx="2.5" class="off"/><rect x="274.0" y="82.5" width="5" height="58.9" rx="2.5" class="off"/><rect x="284.0" y="92.2" width="5" height="39.5" rx="2.5" class="off"/><rect x="294.0" y="70.2" width="5" height="83.6" rx="2.5" class="off"/><rect x="304.0" y="52.1" width="5" height="119.7" rx="2.5" class="off"/><rect x="314.0" y="72.5" width="5" height="78.9" rx="2.5" class="off"/><rect x="324.0" y="79.2" width="5" height="65.7" rx="2.5" class="off"/><rect x="334.0" y="72.2" width="5" height="79.6" rx="2.5" class="off"/><rect x="344.0" y="68.3" width="5" height="87.5" rx="2.5" class="off"/><rect x="354.0" y="48.3" width="5" height="127.3" rx="2.5" class="off"/><rect x="364.0" y="43.5" width="5" height="137.1" rx="2.5" class="off"/><rect x="374.0" y="77.4" width="5" height="69.3" rx="2.5" class="off"/><rect x="384.0" y="87.5" width="5" height="49.0" rx="2.5" class="off"/><rect x="394.0" y="74.3" width="5" height="75.3" rx="2.5" class="off"/><rect x="404.0" y="90.2" width="5" height="43.7" rx="2.5" class="off"/><rect x="414.0" y="88.2" width="5" height="47.7" rx="2.5" class="off"/><rect x="424.0" y="77.9" width="5" height="68.3" rx="2.5" class="off"/><rect x="434.0" y="93.2" width="5" height="37.6" rx="2.5" class="off"/><rect x="444.0" y="91.8" width="5" height="40.4" rx="2.5" class="off"/><rect x="454.0" y="66.3" width="5" height="91.5" rx="2.5" class="off"/><rect x="464.0" y="67.1" width="5" height="89.7" rx="2.5" class="off"/><rect x="474.0" y="49.7" width="5" height="124.6" rx="2.5" class="off"/></g><rect class="play" x="231" y="30" width="2" height="164"/>
+ <circle class="acc" cx="66" cy="252" r="20"/><path d="M60 243v18l15-9z" fill="#0a1a20"/><rect class="track" x="104" y="249" width="372" height="6" rx="3"/><rect class="acc" x="104" y="249" width="158" height="6" rx="3"/><circle cx="262" cy="252" r="8" fill="#fff"/></svg></div><div class="body">
+        <div class="head"><h3>NoteNet</h3><span>AEC</span></div>
+        <p>A video and music distribution platform. I designed the microservices that distribute, store and monetise artists’ work.</p>
+        <p class="fact"><b>10+ TB</b> of media stored and processed</p>
+        <ul class="chips"><li>Go</li><li>Fiber</li><li>PostgreSQL</li><li>MinIO</li><li>Redis</li></ul>
+      </div></article>
+      <article class="card w2 reveal"><div class="art"><svg viewBox="0 0 380 300" aria-hidden="true"><g class="rings"><circle cx="190" cy="138" r="62"/><circle cx="190" cy="138" r="100"/><circle cx="190" cy="138" r="140"/></g>
+ <g class="sweep"><path d="M190 138L190 -2A140 140 0 0 1 311 68Z"/></g>
+ <path class="solid hi" d="M190 84l44 16c2 44-10 74-44 92c-34-18-46-48-44-92z"/><path class="tick" d="M170 138l14 14 27-29"/>
+ <circle class="dot" cx="102" cy="90" r="6"/><circle class="dot" cx="268" cy="200" r="6"/><circle class="dot" cx="118" cy="212" r="6"/><circle class="bad" cx="287" cy="88" r="7"/>
+ <rect class="solid" x="226" y="22" width="126" height="38" rx="10"/><circle class="bad" cx="244" cy="41" r="4"/><text x="258" y="46">Quarantined</text></svg></div><div class="body">
+        <div class="head"><h3>Trio</h3><span>SternX</span></div>
+        <p>Security and device management SaaS. I developed services that detect, classify and quarantine threats on endpoints.</p>
+        <p class="fact"><b>EDR</b> plus SSO, terminal and remote desktop</p>
+        <ul class="chips"><li>MQTT</li><li>gRPC</li><li>YARA</li></ul>
+      </div></article>
+      <article class="card w4 reveal"><div class="art"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 640 300" aria-hidden="true"><g class="streets"><path d="M-10 70L650 30M-10 150L650 118M-10 236L650 212M70 -10L110 310M200 -10L232 310M340 -10L352 310M470 -10L486 310M580 -10L606 310"/></g>
+ <path class="zone" d="M150 40L420 26L540 110L500 236L300 268L134 190Z"/>
+ <path class="routebg" d="M218 143L346 135L351 226L483 218"/><path class="route" pathLength="100" d="M218 143L346 135L351 226L483 218"/>
+ <circle class="acc" cx="218" cy="143" r="9"/><circle cx="218" cy="143" r="3.5" fill="#0a1a20"/>
+ <path class="pin" d="M483 218c-14-18-19-27-19-37a19 19 0 0 1 38 0c0 10-5 19-19 37z"/><circle cx="483" cy="181" r="7" fill="#0a1a20"/>
+ <rect class="solid" x="152" y="84" width="104" height="36" rx="10"/><text x="168" y="107">Dark store</text>
+ <circle class="courier" r="7"><animateMotion dur="7s" repeatCount="indefinite" path="M218 143L346 135L351 226L483 218"/></circle></svg></div><div class="body">
+        <div class="head"><h3>DigiJet</h3><span>Digikala</span></div>
+        <p>Quick-commerce grocery delivery. I work across the order journey, from product availability to fulfilment and last-mile delivery.</p>
+        <p class="fact"><b>GIS</b> zoning, routing and ETA accuracy</p>
+        <ul class="chips"><li>Location services</li><li>Caching</li></ul>
+      </div></article>
+    </div>
+    <p class="note">Visuals are illustrations, not product screenshots.</p>
+  </div></section>
+
+  <section id="experience" style="padding-top:0"><div class="wrap">
+    <h2>Experience</h2>
+      <article class="job reveal"><div class="when"><p>Dec 2025 – Present</p><p>Tehran, Iran</p></div><div><h3>Senior Backend Software Engineer, Digikala</h3><p class="mute">DigiJet, quick commerce</p><ul><li>Develop services and APIs for order flow, fulfilment and delivery status.</li><li>Integrate GIS and location services for zoning and routing, improving ETA accuracy.</li><li>Build catalogue, availability and inventory logic that helps reduce failed orders.</li></ul></div></article>
+      <article class="job reveal"><div class="when"><p>Apr 2024 – Dec 2025</p><p>Iran / Germany</p></div><div><h3>Tech Lead, SternX</h3><p class="mute">Trio, cybersecurity and IT management SaaS</p><ul><li>Developed endpoint detection and response services: file and memory scanning, YARA rules, threat classification and quarantine.</li><li>Built MQTT-based agent communication for faster, automated threat response.</li><li>Delivered REST and gRPC APIs in an event-driven microservices architecture.</li></ul></div></article>
+      <article class="job reveal"><div class="when"><p>Jun 2019 – Apr 2024</p><p>Tehran, Iran</p></div><div><h3>Tech Lead, AEC</h3><p class="mute">Promoted from Software Engineer</p><ul><li>Led and mentored 8 backend engineers across several concurrent projects, owning R&amp;D and architecture decisions.</li><li>Scaled services to 50,000+ requests per minute with Redis caching and PostgreSQL and MongoDB data modelling.</li><li>Introduced mandatory code review and unit testing, cutting production bugs by an estimated 20%.</li><li>Maintained 99.9% uptime with the DevOps team through CI/CD and monitoring.</li></ul></div></article>
+  </div></section>
+
+  <section class="skills" id="skills" style="padding-top:0"><div class="wrap">
+    <h2>Skills</h2>
+    <dl>
+      <div><dt>Languages</dt><dd><ul class="chips"><li>Go</li><li>SQL</li><li>PHP</li><li>Dart</li></ul></dd></div>
+      <div><dt>Go ecosystem</dt><dd><ul class="chips"><li>Fiber</li><li>Echo</li><li>Gin</li><li>GORM</li><li>sqlc</li><li>pgx</li></ul></dd></div>
+      <div><dt>APIs and protocols</dt><dd><ul class="chips"><li>REST</li><li>gRPC</li><li>WebSocket</li><li>MQTT</li><li>OpenAPI</li></ul></dd></div>
+      <div><dt>Data and storage</dt><dd><ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Elasticsearch</li><li>MinIO</li></ul></dd></div>
+      <div><dt>Messaging</dt><dd><ul class="chips"><li>Kafka</li><li>RabbitMQ</li></ul></dd></div>
+      <div><dt>Architecture</dt><dd><ul class="chips"><li>Microservices</li><li>Event-Driven</li><li>DDD</li><li>Clean Architecture</li><li>CQRS</li><li>Saga</li><li>Outbox</li></ul></dd></div>
+      <div><dt>Identity and access</dt><dd><ul class="chips"><li>SSO</li><li>OAuth 2.0</li><li>OpenID Connect</li><li>SAML</li><li>JWT</li><li>Keycloak</li></ul></dd></div>
+      <div><dt>DevOps and practices</dt><dd><ul class="chips"><li>Docker</li><li>Linux</li><li>Nginx</li><li>HAProxy</li><li>CI/CD</li><li>Prometheus</li><li>Grafana</li><li>Git</li><li>Unit Testing</li></ul></dd></div>
+    </dl>
+    <div class="more">
+      <div><h3>Pakan Center</h3><p>Freelance, 2024. Education and counselling platform for medical students, in Go (Gin) and PostgreSQL.</p></div>
+      <div><h3>MyELC</h3><p>Freelance, 2023. Mobile app that lets local businesses run their own online storefronts.</p></div>
+      <div><h3>Education</h3><p>Bachelor’s Degree in Software Engineering, University of Mohaghegh Ardabili, 2021.</p></div>
+      <div><h3>Languages</h3><p>Persian, Turkish and English.</p></div>
+    </div>
+  </div></section>
+</main>
+
+<footer class="contact" id="contact" style="padding-inline:var(--pad)">
+  <h2>Have a backend to build?</h2>
+  <p><a class="mail" href="mailto:nakhostin.nima1998@gmail.com">nakhostin.nima1998@gmail.com</a></p>
+  <div class="actions">
+    <a class="btn main" href="mailto:nakhostin.nima1998@gmail.com">Email me</a>
+    <!-- Add when ready:
+    <a class="btn" href="https://www.linkedin.com/in/...">LinkedIn</a>
+    <a class="btn" href="https://github.com/...">GitHub</a>
+    -->
+    <a class="btn" href="files/Nima-Nakhostin-CV.pdf" download>Download résumé</a>
+  </div>
+</footer>
+
+<script>
+{
+  const items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(el => seen.observe(el));
+  } else items.forEach(el => el.classList.add("in"));
+
+  // Light follows the pointer across the project cards
+  document.querySelector(".grid").addEventListener("pointermove", e => {
+    document.querySelectorAll(".card").forEach(c => { const r = c.getBoundingClientRect(); c.style.setProperty("--x", e.clientX - r.left + "px"); c.style.setProperty("--y", e.clientY - r.top + "px"); });
+  });
+}
+</script>
+</body>
+</html>
